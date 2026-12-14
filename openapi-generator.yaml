@@ -1,0 +1,41 @@
+# openapi-generator 7.17.0's settings for the SDK, which scripts/generate.sh passes it with the
+# document scripts/sdk-document.jq writes. The client is URLSession's, which the package needs nothing
+# beside. What Swift Package Manager installs, the package's name, its platforms and its targets, is
+# Package.swift's alone: the generator writes those only into files the repository doesn't keep.
+library: urlsession
+# The templates of the SDK's own: client-calls.mustache, which writes XipDriveClient's calls, and the
+# JSON encoding helper, which prints an encoding error's text where the SDK prints nothing.
+templateDir: templates
+files:
+  client-calls.mustache:
+    templateType: API
+    destinationFilename: Calls.swift
+# The SDK's version, which scripts/generate.sh writes into ApiVersion.swift for the user agent each
+# request names. A release names it here and in its tag.
+podVersion: 0.1.0
+# The module's name, which is its folder's under Sources/.
+projectName: XipDriveSDK
+useSPMFileStructure: 'true'
+responseAs: AsyncAwait
+hideGenerationTimestamp: true
+# A model is a struct whose members are set when it is made: an answer is read, a request is built.
+readonlyProperties: 'true'
+# An answer's unknown members are left out, and the API checks what it is sent: no member of any
+# model holds the rest of what was sent, and none holds a rule to check a value by.
+generateModelAdditionalProperties: 'false'
+validatable: 'false'
+globalProperties:
+  apiTests: 'false'
+  modelTests: 'false'
+  apiDocs: 'false'
+  modelDocs: 'false'
+# Each shape written inside another keeps a type of its own, named for where it is.
+inlineSchemaOptions:
+  SKIP_SCHEMA_REUSE: 'true'
+# Swift has an Error of its own: the API's refusal is ApiError, as in XipDrive's other SDKs.
+modelNameMappings:
+  Error: ApiError
+  Import: Import
+inlineSchemaNameMappings:
+  Error_error: ApiErrorObject
+  Error_error_details_inner: ApiErrorDetail

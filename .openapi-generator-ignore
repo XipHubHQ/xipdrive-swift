@@ -1,0 +1,13 @@
+# What openapi-generator would write that the repository keeps as its own or doesn't keep: the
+# README, Package.swift and .gitignore are the repository's own, and the generator's package
+# metadata, style and project settings, push script, docs and specs aren't kept.
+README.md
+Package.swift
+.gitignore
+.swiftformat
+*.podspec
+Cartfile
+project.yml
+git_push.sh
+docs/**
+Tests/**

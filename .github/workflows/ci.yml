@@ -1,0 +1,53 @@
+# The SDK's checks, on each push to main and each pull request, on Linux and on macOS with each
+# image's own Swift: openapi-generator 7.17.0 by scripts/install-generator.sh, then
+# scripts/gates.sh, which is the SDK as openapi.json generates it, failing on any drift, then the
+# build, and then the specs. A job beside them runs the specs alone on the oldest Swift
+# Package.swift takes, in a container. It reads no secret. Each action is pinned by its commit, its
+# version beside it, and the container by its digest, its tag beside it.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Get the generator
+        run: |
+          sh scripts/install-generator.sh "$RUNNER_TEMP/generator"
+          echo "OPENAPI_GENERATOR_JAR=$RUNNER_TEMP/generator/openapi-generator-cli-7.17.0.jar" >> "$GITHUB_ENV"
+      - name: Run the gate
+        run: sh scripts/gates.sh
+      - name: Run the specs
+        run: sh scripts/test.sh
+
+  floor:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    container:
+      image: swift@sha256:646507d024af87c2539365aefdcf55ec045ea8b3dc53d05d468fe1908fe7f7c3 # 6.0-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the specs
+        run: sh scripts/test.sh
