@@ -79,7 +79,9 @@ final class XipDriveConfiguration: XipDriveSDKAPIConfiguration, @unchecked Senda
             if system.domain == NSURLErrorDomain {
                 let address = system.userInfo[NSURLErrorFailingURLErrorKey] as? URL
                 let kept: [String: Any] = address.map { [NSURLErrorFailingURLErrorKey: $0] } ?? [:]
-                return .error(status, nil, nil, URLError(URLError.Code(rawValue: system.code), userInfo: kept))
+                // Linux makes no code of a number it has no name for, where Apple takes any.
+                let code: URLError.Code? = URLError.Code(rawValue: system.code)
+                return .error(status, nil, nil, URLError(code ?? .unknown, userInfo: kept))
             }
             return .error(status, nil, nil, XipDriveError.unreadableAnswer)
         }

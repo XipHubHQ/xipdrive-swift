@@ -10,14 +10,19 @@ import XipDriveSDK
 @main
 struct Quickstart {
     static func main() async {
-        let environment = ProcessInfo.processInfo.environment
         do {
-            let client = try XipDriveClient(apiKey: environment["XIPDRIVE_API_KEY"] ?? "")
-            try await list(client, folderId: environment["XIPDRIVE_FOLDER_ID"] ?? "") { print($0) }
+            try await run(ProcessInfo.processInfo.environment)
         } catch {
             FileHandle.standardError.write(Data((words(of: error) + "\n").utf8))
             exit(1)
         }
+    }
+
+    /// Lists the folder the environment names, with its key. It is apart from `main`, which runs on
+    /// the main actor, so that what it hands `list` stays where it was made.
+    static func run(_ environment: [String: String]) async throws {
+        let client = try XipDriveClient(apiKey: environment["XIPDRIVE_API_KEY"] ?? "")
+        try await list(client, folderId: environment["XIPDRIVE_FOLDER_ID"] ?? "") { print($0) }
     }
 
     /// Says each item of the folder, a page at a time. The API's refusal stops it.
