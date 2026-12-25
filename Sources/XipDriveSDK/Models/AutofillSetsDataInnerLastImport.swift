@@ -10,10 +10,11 @@ import Foundation
 public struct AutofillSetsDataInnerLastImport: Sendable, Codable, ParameterConvertible, Hashable {
 
     public private(set) var at: Date
-    public private(set) var itemId: String
+    /** The file the rows came from; null where the key may not download it. */
+    public private(set) var itemId: String?
     public private(set) var rowCount: Int64
 
-    public init(at: Date, itemId: String, rowCount: Int64) {
+    public init(at: Date, itemId: String?, rowCount: Int64) {
         self.at = at
         self.itemId = itemId
         self.rowCount = rowCount

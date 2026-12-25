@@ -274,6 +274,30 @@ extension Specs {
         #expect(StandIn.seen.isEmpty)
     }
 
+    @Test func anItemAtTheTopOfItsSpaceIsRead() async throws {
+        let item = #"""
+            {"id":"i","type":"file","space_id":"s","parent_id":null,"name":"report.txt",
+            "created_at":"\#(Answers.at)","size_bytes":1,"media_type":"text/plain","doc_type":null,
+            "scan":"clean"}
+            """#
+        StandIn.begin(.json(200, item))
+        let read = try await Specs.client().getItem(itemId: Answers.id)
+        #expect(read.parentId == nil)
+    }
+
+    @Test func aLastImportOfAFileTheKeyMayNotDownloadIsRead() async throws {
+        let sets = #"""
+            {"data":[{"id":"a","name":"Rows","key_keyword_id":"k","keyword_ids":["k"],"row_count":1,
+            "last_import":{"at":"\#(Answers.at)","item_id":null,"row_count":1},"importing":false}],
+            "has_more":false,"next_cursor":null,"previous_cursor":null}
+            """#
+        StandIn.begin(.json(200, sets))
+        let listed = try await Specs.client().listAutofillSets()
+        let last = try #require(listed.data.first?.lastImport)
+        #expect(last.rowCount == 1)
+        #expect(last.itemId == nil)
+    }
+
     @Test func anEmptyAuditTrailIsRead() async throws {
         StandIn.begin(.of(200, Data(), ["Content-Type": "application/x-ndjson"]))
         let lines = try await Specs.client().listAuditEvents()

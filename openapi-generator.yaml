@@ -12,7 +12,7 @@ files:
     destinationFilename: Calls.swift
 # The SDK's version, which scripts/generate.sh writes into ApiVersion.swift for the user agent each
 # request names. A release names it here and in its tag.
-podVersion: 0.1.0
+podVersion: 0.1.1
 # The module's name, which is its folder's under Sources/.
 projectName: XipDriveSDK
 useSPMFileStructure: 'true'
