@@ -12,7 +12,7 @@ public struct Item: Sendable, Codable, ParameterConvertible, Hashable {
     public private(set) var id: String
     public private(set) var type: String
     public private(set) var spaceId: String
-    public private(set) var parentId: String
+    public private(set) var parentId: String?
     public private(set) var name: String
     public private(set) var createdAt: Date
     public private(set) var sizeBytes: Int64?
@@ -20,7 +20,7 @@ public struct Item: Sendable, Codable, ParameterConvertible, Hashable {
     public private(set) var docType: ItemDocType?
     public private(set) var scan: String?
 
-    public init(id: String, type: String, spaceId: String, parentId: String, name: String, createdAt: Date, sizeBytes: Int64?, mediaType: String?, docType: ItemDocType?, scan: String?) {
+    public init(id: String, type: String, spaceId: String, parentId: String?, name: String, createdAt: Date, sizeBytes: Int64?, mediaType: String?, docType: ItemDocType?, scan: String?) {
         self.id = id
         self.type = type
         self.spaceId = spaceId

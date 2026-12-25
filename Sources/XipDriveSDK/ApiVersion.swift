@@ -7,7 +7,7 @@ public enum ApiVersion {
     public static let api = "2026-09-26"
 
     /// The version of this SDK, which every request names in its user agent.
-    public static let sdk = "0.1.0"
+    public static let sdk = "0.1.1"
 
     static let origin = "https://api.xipdrive.com"
 }
